@@ -280,7 +280,10 @@ document.getElementById("clear-custom").addEventListener("click", () => {
 
 document.getElementById("export-favorites").addEventListener("click", () => {
     const list = loadFavorites();
-    if (list.length === 0) return;
+    if (list.length === 0) {
+        formStatusEl.textContent = "Chưa có câu yêu thích nào để tải.";
+        return;
+    }
     const content = list.map((q, i) => `${i + 1}. ${q.text} — ${q.author}`).join("\n");
     const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -289,4 +292,5 @@ document.getElementById("export-favorites").addEventListener("click", () => {
     link.download = "favorite-quotes.txt";
     link.click();
     URL.revokeObjectURL(url);
+    formStatusEl.textContent = `Đã tải ${list.length} câu yêu thích.`;
 });
