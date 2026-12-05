@@ -277,3 +277,16 @@ document.getElementById("clear-custom").addEventListener("click", () => {
         location.reload();
     }
 });
+
+document.getElementById("export-favorites").addEventListener("click", () => {
+    const list = loadFavorites();
+    if (list.length === 0) return;
+    const content = list.map((q, i) => `${i + 1}. ${q.text} — ${q.author}`).join("\n");
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "favorite-quotes.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+});
