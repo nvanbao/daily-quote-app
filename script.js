@@ -57,6 +57,7 @@ function saveSelectedAuthor(name) {
 }
 
 let selectedAuthor = loadSelectedAuthor();
+const quoteSearchInput = document.getElementById("quote-search");
 
 function displayQuote(quote) {
     currentQuote = quote;
@@ -65,11 +66,23 @@ function displayQuote(quote) {
 }
 
 function getPool() {
-    return selectedAuthor ? quotes.filter((q) => q.author === selectedAuthor) : quotes;
+    const keyword = quoteSearchInput ? quoteSearchInput.value.trim().toLowerCase() : "";
+    return quotes.filter((q) => {
+        if (selectedAuthor && q.author !== selectedAuthor) return false;
+        if (keyword && !q.text.toLowerCase().includes(keyword) && !q.author.toLowerCase().includes(keyword)) {
+            return false;
+        }
+        return true;
+    });
 }
 
 function showRandomQuote() {
     const pool = getPool();
+    if (pool.length === 0) {
+        quoteEl.textContent = "Không tìm thấy câu trích dẫn phù hợp.";
+        authorEl.textContent = "";
+        return;
+    }
     let quote;
     do {
         quote = pool[Math.floor(Math.random() * pool.length)];
@@ -77,6 +90,10 @@ function showRandomQuote() {
     displayQuote(quote);
 }
 showRandomQuote();
+
+if (quoteSearchInput) {
+    quoteSearchInput.addEventListener("input", showRandomQuote);
+}
 
 document.getElementById("new-quote").addEventListener("click", showRandomQuote);
 
